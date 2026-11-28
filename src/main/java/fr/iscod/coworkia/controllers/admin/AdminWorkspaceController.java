@@ -1,42 +1,23 @@
-package fr.iscod.coworkia.controllers;
+package fr.iscod.coworkia.controllers.admin;
 
 import fr.iscod.coworkia.dtos.requests.WorkspacePatchRequest;
 import fr.iscod.coworkia.dtos.requests.WorkspaceRequest;
-import fr.iscod.coworkia.dtos.responses.WorkspaceResponse;
 import fr.iscod.coworkia.services.WorkspaceService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
-public class WorkspaceController {
+@RequestMapping("/admin")
+public class AdminWorkspaceController {
 
     private final WorkspaceService workspaceService;
 
-    public WorkspaceController(WorkspaceService workspaceService) {
+    public AdminWorkspaceController(WorkspaceService workspaceService) {
         this.workspaceService = workspaceService;
-    }
-
-    @Operation(summary = "Lister toutes les zones")
-    @GetMapping("/workspaces")
-    public List<WorkspaceResponse> findAll() {
-        return workspaceService.findAll();
-    }
-
-    @Operation(summary = "Récupérer une zone")
-    @GetMapping("/workspaces/{id}")
-    public WorkspaceResponse findById(@PathVariable UUID id) {
-        return workspaceService.findById(id);
-    }
-
-    @Operation(summary = "Lister les zones d'un espace de coworking")
-    @GetMapping("/offices/{officeId}/workspaces")
-    public List<WorkspaceResponse> findAllByOffice(@PathVariable UUID officeId) {
-        return workspaceService.findAllByOffice(officeId);
     }
 
     @Operation(summary = "Créer une zone dans un espace de coworking")
@@ -46,7 +27,7 @@ public class WorkspaceController {
         return workspaceService.create(officeId, request);
     }
 
-    @Operation(summary = "Remplacer une zone")
+    @Operation(summary = "Modifier une zone")
     @PutMapping("/workspaces/{id}")
     public void update(@PathVariable UUID id, @Valid @RequestBody WorkspaceRequest request) {
         workspaceService.update(id, request);

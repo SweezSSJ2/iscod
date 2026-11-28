@@ -1,38 +1,23 @@
-package fr.iscod.coworkia.controllers;
+package fr.iscod.coworkia.controllers.admin;
 
 import fr.iscod.coworkia.dtos.requests.OfficePatchRequest;
 import fr.iscod.coworkia.dtos.requests.OfficeRequest;
-import fr.iscod.coworkia.dtos.responses.OfficeInfoResponse;
-import fr.iscod.coworkia.dtos.responses.OfficeResponse;
 import fr.iscod.coworkia.services.OfficeService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/offices")
-public class OfficeController {
+@RequestMapping("/admin/offices")
+public class AdminOfficeController {
 
     private final OfficeService officeService;
 
-    public OfficeController(OfficeService officeService) {
+    public AdminOfficeController(OfficeService officeService) {
         this.officeService = officeService;
-    }
-
-    @Operation(summary = "Récupérer un espace de coworking avec ses zones")
-    @GetMapping("/{id}")
-    public OfficeInfoResponse findById(@PathVariable UUID id) {
-        return officeService.findById(id);
-    }
-
-    @Operation(summary = "Lister les espaces de coworking")
-    @GetMapping
-    public List<OfficeResponse> findAll() {
-        return officeService.findAll();
     }
 
     @Operation(summary = "Créer un espace de coworking")
@@ -42,7 +27,7 @@ public class OfficeController {
         return officeService.create(request);
     }
 
-    @Operation(summary = "Remplacer un espace de coworking")
+    @Operation(summary = "Modifier un espace de coworking")
     @PutMapping("/{id}")
     public void update(@PathVariable UUID id, @Valid @RequestBody OfficeRequest request) {
         officeService.update(id, request);
