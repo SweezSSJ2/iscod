@@ -34,6 +34,7 @@ public class JwtTokenFilter extends OncePerRequestFilter {
         String header = request.getHeader(HttpHeaders.AUTHORIZATION.toLowerCase());
         if(header == null || header.isEmpty() || !header.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
+            return;
         }
 
         String token = header.split(" ")[1].trim();
