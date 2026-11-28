@@ -13,7 +13,10 @@ public class InternalUser {
     private UUID id;
     private String username;
     private String password;
-    private String role;
+
+    @ManyToOne
+    @JoinColumn(name = "role_id")
+    private InternalRole role;
 
     public UUID getId() {
         return id;
@@ -39,11 +42,11 @@ public class InternalUser {
         this.password = password;
     }
 
-    public String getRole() {
+    public InternalRole getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(InternalRole role) {
         this.role = role;
     }
 

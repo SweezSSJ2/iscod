@@ -28,7 +28,13 @@ INSERT INTO computer (id, workspace_id, name) SELECT RANDOM_UUID(),w.id,'GA-' ||
 -- HELIOS : 5 postes (HE-01 à HE-05)
 INSERT INTO computer (id, workspace_id, name) SELECT RANDOM_UUID(),w.id,'HE-' || LPAD(CAST(n AS VARCHAR), 2, '0')FROM workspace w CROSS JOIN SYSTEM_RANGE(1, 5) numbers(n) WHERE w.code = 'HE';
 
+-- Roles (user et admin)
+INSERT INTO internal_role (id, name) VALUES
+(RANDOM_UUID(), 'USER'),
+(RANDOM_UUID(), 'ADMIN');
+
 -- Utilisateurs (user user et admin admin)
-INSERT INTO internal_user (id, username, password, role) VALUES
-(RANDOM_UUID(), 'user', '$2a$10$X/2PacH/zD5MmVg1MZTBuOcq/5HEMgIEgNybSZs0DmFAJoj/IIfwm', 'ROLE_USER'),
-(RANDOM_UUID(), 'admin', '$2a$10$/vwCDOtQ62FG68kkrZHU.eQbVn8c6Dw/3FsyQCoVSjeD9u21Wa.zq', 'ROLE_ADMIN');
+INSERT INTO internal_user (id, username, password, role_id) VALUES
+(RANDOM_UUID(), 'user', '$2a$10$X/2PacH/zD5MmVg1MZTBuOcq/5HEMgIEgNybSZs0DmFAJoj/IIfwm', (SELECT id FROM internal_role WHERE name = 'USER')),
+(RANDOM_UUID(), 'admin', '$2a$10$/vwCDOtQ62FG68kkrZHU.eQbVn8c6Dw/3FsyQCoVSjeD9u21Wa.zq', (SELECT id FROM internal_role WHERE name = 'ADMIN'));
+
