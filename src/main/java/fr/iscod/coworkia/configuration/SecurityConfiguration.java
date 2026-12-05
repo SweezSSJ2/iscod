@@ -33,7 +33,7 @@ public class SecurityConfiguration {
                 .headers(h -> h.frameOptions(f -> f.sameOrigin()))
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> {
-                    auth.requestMatchers("/h2-console/**").permitAll()
+                    auth.requestMatchers("/h2-console/**", "/error").permitAll()
                             .requestMatchers("/admin/**").hasRole("ADMIN")
                             .anyRequest().authenticated();
                 }).addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class)
