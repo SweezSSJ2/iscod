@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "booking")
+@Table(name = "booking", uniqueConstraints = @UniqueConstraint(columnNames = {"computer_id", "booking_date"}))
 public class Booking {
 
     @Id
