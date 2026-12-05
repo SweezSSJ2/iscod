@@ -2,6 +2,8 @@ package fr.iscod.coworkia.entities;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -16,6 +18,9 @@ public class Computer {
     @JoinColumn(name = "workspace_id", referencedColumnName = "id")
     private Workspace workspace;
     private String name;
+
+    @OneToMany(mappedBy = "computer", cascade = CascadeType.REMOVE, orphanRemoval = true)
+    private Set<Booking> bookings = new HashSet<>();
 
     public UUID getId() {
         return id;
