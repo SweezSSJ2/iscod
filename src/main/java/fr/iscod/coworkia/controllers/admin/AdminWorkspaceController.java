@@ -2,12 +2,16 @@ package fr.iscod.coworkia.controllers.admin;
 
 import fr.iscod.coworkia.dtos.requests.WorkspacePatchRequest;
 import fr.iscod.coworkia.dtos.requests.WorkspaceRequest;
+import fr.iscod.coworkia.dtos.responses.WorkspaceOccupancyResponse;
 import fr.iscod.coworkia.services.WorkspaceService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -25,6 +29,14 @@ public class AdminWorkspaceController {
     @ResponseStatus(HttpStatus.CREATED)
     public UUID create(@PathVariable UUID officeId, @Valid @RequestBody WorkspaceRequest request) {
         return workspaceService.create(officeId, request);
+    }
+
+    @Operation(summary = "Taux d'occupation des zones d'un espace pour une journée (aujourd'hui par défaut)")
+    @GetMapping("/offices/{officeId}/workspaces/occupancy")
+    public List<WorkspaceOccupancyResponse> occupancy(
+            @PathVariable UUID officeId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return workspaceService.occupancyByOffice(officeId, date);
     }
 
     @Operation(summary = "Modifier une zone")
