@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Base H2 locale ###
+data/*.mv.db
+data/*.trace.db
