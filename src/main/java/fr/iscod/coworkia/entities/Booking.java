@@ -2,6 +2,7 @@ package fr.iscod.coworkia.entities;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -13,17 +14,28 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "computer_id", referencedColumnName = "id")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "computer_id", nullable = false)
     private Computer computer;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private InternalUser user;
-    private LocalDateTime startAt;
-    private LocalDateTime endAt;
-    private String status;
+
+    @Column(name = "booking_date", nullable = false)
+    private LocalDate bookingDate;
+
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    protected Booking() {}
+
+    public Booking(InternalUser user, Computer computer, LocalDate bookingDate, LocalDateTime createdAt) {
+        this.user = user;
+        this.computer = computer;
+        this.bookingDate = bookingDate;
+        this.createdAt = createdAt;
+    }
 
     public UUID getId() {
         return id;
@@ -49,28 +61,12 @@ public class Booking {
         this.user = user;
     }
 
-    public LocalDateTime getStartAt() {
-        return startAt;
+    public LocalDate getBookingDate() {
+        return bookingDate;
     }
 
-    public void setStartAt(LocalDateTime startAt) {
-        this.startAt = startAt;
-    }
-
-    public LocalDateTime getEndAt() {
-        return endAt;
-    }
-
-    public void setEndAt(LocalDateTime endAt) {
-        this.endAt = endAt;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
+    public void setBookingDate(LocalDate bookingDate) {
+        this.bookingDate = bookingDate;
     }
 
     public LocalDateTime getCreatedAt() {

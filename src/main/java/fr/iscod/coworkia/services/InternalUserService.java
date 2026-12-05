@@ -25,6 +25,11 @@ public class InternalUserService implements UserDetailsService {
         this.internalUserRepository = internalUserRepository;
     }
 
+    public InternalUser getByUsername(String username) {
+        return internalUserRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException(username + " not found"));
+    }
+
     @Override
     @NullMarked
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
